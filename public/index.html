@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salão de Beleza - Agende sua Consulta</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="client-page">
+    <div class="header-client">
+      <h1>✨ Salão de Beleza</h1>
+      <p>Agende sua consulta conosco e tenha a melhor experiência</p>
+    </div>
+
+    <div id="bookingSection" class="booking-form">
+      <h2>📅 Agendar Consulta</h2>
+      <form id="bookingForm">
+        <div class="form-row">
+          <div>
+            <label class="form-label">Seu Nome *</label>
+            <input type="text" class="form-control" id="clientName" required>
+          </div>
+          <div>
+            <label class="form-label">WhatsApp *</label>
+            <input type="tel" class="form-control" id="clientWhatsapp" placeholder="(11) 99999-9999" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label class="form-label">Profissional *</label>
+            <select class="form-control" id="profissional" required>
+              <option value="">Selecione um profissional</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Serviço *</label>
+            <select class="form-control" id="servico" required>
+              <option value="">Selecione um serviço</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label class="form-label">Data *</label>
+            <input type="date" class="form-control" id="data" required>
+          </div>
+          <div>
+            <label class="form-label">Horário *</label>
+            <select class="form-control" id="horario" required>
+              <option value="">Selecione um horário</option>
+              <option value="08:00">08:00</option>
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="12:00">12:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+              <option value="17:00">17:00</option>
+              <option value="18:00">18:00</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-primary btn-lg">Confirmar Agendamento</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="qrSection" class="qr-code-container" style="display: none;">
+      <div class="confirmation-message">
+        ✓ Seu agendamento foi realizado com sucesso!
+      </div>
+      <h2>💳 Aguardando Pagamento</h2>
+      <p>Escaneie o código QR abaixo para realizar o pagamento:</p>
+      <div class="qr-placeholder" id="qrCode">
+        <svg width="200" height="200" viewBox="0 0 200 200">
+          <!-- QR Code Simulado -->
+          <defs>
+            <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+              <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#ddd" stroke-width="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="200" height="200" fill="white"/>
+          <rect width="200" height="200" fill="url(#grid)"/>
+          <!-- Padrões do QR Code -->
+          <g fill="black">
+            <!-- Posição 1 -->
+            <rect x="10" y="10" width="50" height="50"/>
+            <rect x="15" y="15" width="40" height="40" fill="white"/>
+            <rect x="20" y="20" width="30" height="30" fill="black"/>
+            <!-- Posição 2 -->
+            <rect x="140" y="10" width="50" height="50"/>
+            <rect x="145" y="15" width="40" height="40" fill="white"/>
+            <rect x="150" y="20" width="30" height="30" fill="black"/>
+            <!-- Posição 3 -->
+            <rect x="10" y="140" width="50" height="50"/>
+            <rect x="15" y="145" width="40" height="40" fill="white"/>
+            <rect x="20" y="150" width="30" height="30" fill="black"/>
+            <!-- Dados aleatórios -->
+            <rect x="70" y="70" width="60" height="60" opacity="0.1"/>
+          </g>
+        </svg>
+      </div>
+      <div class="mt-4">
+        <p><strong>Detalhes do Agendamento:</strong></p>
+        <div id="bookingSummary" class="text-start" style="max-width: 400px; margin: 0 auto;">
+        </div>
+      </div>
+      <button class="btn btn-secondary mt-3" onclick="window.location.href='/'">Novo Agendamento</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/client.js"></script>
+</body>
+</html>

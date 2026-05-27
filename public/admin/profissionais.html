@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profissionais - Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="layout-container">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <span class="sidebar-title">Salão de Beleza</span>
+      <ul class="sidebar-menu">
+        <li><a href="/admin/" data-page="dashboard">📊 Dashboard</a></li>
+        <li><a href="/admin/agendamentos.html" data-page="agendamentos">📅 Agendamentos</a></li>
+        <li><a href="/admin/clientes.html" data-page="clientes">👥 Clientes</a></li>
+        <li><a href="/admin/profissionais.html" class="active" data-page="profissionais">💇 Profissionais</a></li>
+        <li><a href="/admin/servicos.html" data-page="servicos">✂️ Serviços</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="content-area">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h1>Profissionais</h1>
+          <p class="text-muted">Gerencie a equipe do salão</p>
+        </div>
+        <button class="btn btn-primary" onclick="openAddProfissionalModal()">+ Adicionar Profissional</button>
+      </div>
+
+      <!-- CARDS DE PROFISSIONAIS -->
+      <div id="profissionaisContainer" class="row"></div>
+    </div>
+  </div>
+
+  <!-- MODAL ADICIONAR/EDITAR PROFISSIONAL -->
+  <div class="modal fade" id="profissionalModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">Novo Profissional</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="profissionalForm">
+            <div class="form-group mb-3">
+              <label class="form-label">Nome *</label>
+              <input type="text" class="form-control" id="profNome" required>
+            </div>
+            <div class="form-group mb-3">
+              <label class="form-label">Especialidades</label>
+              <div id="especialidadesContainer"></div>
+              <button type="button" class="btn btn-sm btn-outline-secondary mt-2" onclick="addEspecialidadeField()">
+                + Adicionar Especialidade
+              </button>
+            </div>
+            <div class="form-group mb-3">
+              <label class="form-label">Serviços que realiza</label>
+              <div id="servicosContainer"></div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary" onclick="saveProfissional()">Salvar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DELETAR -->
+  <div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Confirmar Exclusão</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          Tem certeza que deseja remover este profissional?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" onclick="confirmDelete()">Deletar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/profissionais.js"></script>
+</body>
+</html>
